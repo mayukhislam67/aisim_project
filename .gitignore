@@ -1,0 +1,13 @@
+# Ignore the virtual environment
+venv/
+.venv/
+
+# Ignore your "messy" learning folder
+learning/
+scratch/
+
+# Ignore PyCharm's internal settings
+.idea/
+
+# Ignore specific test files
+test_window.py
