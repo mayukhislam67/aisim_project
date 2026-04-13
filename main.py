@@ -33,7 +33,6 @@ def main():
         #draw and update screen
         screen.fill((0, 0, 0))
         move_dest = input_handler.handle_inputs(units,events)
-        input_handler.update(units)
 
         #movement
         if move_dest:
@@ -46,7 +45,6 @@ def main():
 
         input_handler.draw(screen)
         pygame.display.update()
-        input_handler.draw(screen)
         clock.tick(60)
 
 if __name__ == "__main__":
