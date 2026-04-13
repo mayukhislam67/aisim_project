@@ -27,16 +27,6 @@ class InputHandler:
                     if not self.top_left:
                         self.top_left = self.cur_mouse_pos
 
-                    #deselect all
-                    for unit in units:
-                        unit.selected = False
-
-                    #select the unit clicked on
-                    for unit in units:
-                        if unit.circle.collidepoint(self.cur_mouse_pos):
-                            unit.selected = True
-                            break
-
             #LMB pressed up
             elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
                 self.lmb_pressed = False
@@ -64,8 +54,16 @@ class InputHandler:
 
             #selection
             for unit in units:
+                unit.selected = False #deselect all first
+
+            for unit in units:
+                #if in selection box
                 if self.selection_box.width >= 5 and unit.circle.colliderect(self.selection_box):
                     unit.selected = True
+                #if only clicked on
+                elif unit.circle.collidepoint(pygame.mouse.get_pos()):
+                    unit.selected = True
+                    break
 
     def draw(self, screen):
         if self.is_dragging:
